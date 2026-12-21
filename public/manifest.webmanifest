@@ -1,0 +1,13 @@
+{
+  "name": "Kodeboom Git",
+  "short_name": "Kodeboom",
+  "description": "Aprende la terminal y Git rompiéndolos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff4e0",
+  "theme_color": "#ff5a1f",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
