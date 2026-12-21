@@ -1,0 +1,29 @@
+{
+  "name": "kodeboom-git",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kodeboom Git: learn the terminal and Git by breaking them. Real Git in your browser.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json --noEmit && vitest run && bun run build"
+  },
+  "dependencies": {
+    "@fontsource/bungee": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "isomorphic-git": "^1.36.1", "buffer": "^6.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.16"
+  },
+  "overrides": {
+    "tmp": "^0.2.6"
+  }
+}

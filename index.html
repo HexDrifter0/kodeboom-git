@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="/theme-boot.js"></script>
+    <title>Kodeboom Git: aprende la terminal y Git rompiéndolos</title>
+    <meta name="description" content="Aprende la terminal y Git rompiéndolos a propósito. Errores explicados de colega a colega, 12 niveles y un mini RPG como proyecto final. Git de verdad en tu navegador, gratis y sin cuentas." />
+    <meta name="theme-color" content="#fff4e0" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://kodeboom-git.pages.dev/" />
+    <!--HREFLANG-->
+    <meta property="og:locale" content="es" />
+    <meta property="og:title" content="Kodeboom Git: aprende la terminal y Git rompiéndolos" />
+    <meta property="og:description" content="Rompe el código, lee el error de colega a colega, arréglalo. Git de verdad en tu navegador: 12 niveles y un mini RPG." />
+    <meta property="og:image" content="https://kodeboom-git.pages.dev/og.jpg" />
+    <meta property="og:url" content="https://kodeboom-git.pages.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#code" data-i18n="skip">Saltar al editor</a>
+    <header class="top">
+      <a id="home" class="brand" href="https://kodeboom.pages.dev/" aria-label="Kodeboom, volver al roadmap" data-i18n-aria="home">
+        <img src="/icon-64.png" width="36" height="36" alt="" />
+        <span class="brand-name">KODEBOOM</span><span class="brand-lang">GIT</span>
+      </a>
+      <div class="stats" aria-label="Tu progreso" data-i18n-aria="progress">
+        <span class="stat" title="Niveles terminados" data-i18n-title="statDone">🏁 <b id="stat-done">0/13</b></span>
+        <span class="stat" title="Cosas que has roto" data-i18n-title="statCrashes">💥 <b id="stat-crashes">0</b></span>
+        <span class="stat" title="Experiencia" data-i18n-title="statXp">⚡ <b id="stat-xp">0</b> XP</span>
+      </div>
+      <div class="pickers"><div id="lang-host"></div><div id="theme-host"></div></div>
+      <button id="map-toggle" class="btn btn-ghost map-toggle" aria-controls="sidebar" data-i18n="levels">Niveles</button>
+      <div class="bar" aria-hidden="true"><div id="bar-fill" class="bar-fill"></div></div>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar" aria-label="Niveles" data-i18n-aria="levels">
+        <ol id="map" class="map"></ol>
+        <div class="save-box">
+          <p data-i18n="saveNote">Tu progreso se guarda solo en este navegador.</p>
+          <button id="export" class="btn btn-ghost btn-sm" data-i18n="export">Descargar progreso</button>
+          <button id="import" class="btn btn-ghost btn-sm" data-i18n="import">Cargar progreso</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="lesson" aria-labelledby="lvl-title">
+          <p id="lvl-n" class="lvl-n">NIVEL 1</p>
+          <h1 id="lvl-title" class="lvl-title">Habla, máquina</h1>
+          <ul id="learn" class="learn"></ul>
+        </section>
+
+        <section class="work">
+          <div class="tabs" role="tablist" aria-label="Fases del nivel" data-i18n-aria="phases">
+            <button id="tab-break" class="tab" role="tab" aria-selected="true" data-i18n="tabBreak">1 · Rómpelo 💥</button>
+            <button id="tab-fix" class="tab" role="tab" aria-selected="false" data-i18n="tabFix">2 · Arréglalo 🔧</button>
+          </div>
+          <p id="goal" class="goal" aria-live="polite"></p>
+          <p id="inputs" class="inputs" hidden></p>
+
+          <div class="editor">
+            <div id="gutter" class="gutter" aria-hidden="true"></div>
+            <label for="code" class="sr-only" data-i18n="yourCode">Tu código</label>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+          </div>
+          <div class="actions">
+            <button id="run" class="btn btn-run">▶ Ejecutar <kbd>Ctrl+Enter</kbd></button>
+            <button id="reset" class="btn btn-ghost" data-i18n="reset">↺ Empezar de nuevo</button>
+            <span id="py-state" class="py-state" role="status">>_ Terminal lista</span>
+          </div>
+
+          <div id="verdict" class="verdict" role="status" aria-live="polite" hidden></div>
+
+          <div class="out">
+            <div class="panel">
+              <p class="panel-label" data-i18n="console">Consola</p>
+              <div id="console" class="console" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="boom-fx" class="boom-fx" aria-hidden="true"><span>BOOM!</span></div>
+    <div id="toasts" class="toasts"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
